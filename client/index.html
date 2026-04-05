@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1><i class="fas fa-book-reader"></i> LibManager</h1>
+            <ul>
+                <li><a href="#" onclick="showSection('books')">Books</a></li>
+                <li><a href="#" onclick="showSection('authors')">Authors</a></li>
+                <li><a href="#" onclick="showSection('members')">Members</a></li>
+                <li><a href="#" onclick="showSection('loans')">Borrow</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Books Section -->
+        <section id="books-section" class="content-section">
+            <div class="section-header">
+                <h2>Manage Books</h2>
+                <button class="btn btn-primary" onclick="openModal('bookModal')"><i class="fas fa-plus"></i> Add Book</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Year</th>
+                            <th>Available</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Authors Section -->
+        <section id="authors-section" class="content-section" style="display:none;">
+            <div class="section-header">
+                <h2>Manage Authors</h2>
+                <button class="btn btn-primary" onclick="openModal('authorModal')"><i class="fas fa-plus"></i> Add Author</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Bio</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="authors-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Members Section -->
+        <section id="members-section" class="content-section" style="display:none;">
+            <div class="section-header">
+                <h2>Manage Members</h2>
+                <button class="btn btn-primary" onclick="openModal('memberModal')"><i class="fas fa-plus"></i> Add Member</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Join Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Loans Section -->
+        <section id="loans-section" class="content-section" style="display:none;">
+            <div class="section-header">
+                <h2>Manage Borrow</h2>
+                <button class="btn btn-primary" onclick="openModal('loanModal')"><i class="fas fa-exchange-alt"></i> Borrow Book</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Member</th>
+                            <th>Loan Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loans-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bookModal')">&times;</span>
+            <h3><i class="fas fa-book"></i> Add/Edit Book</h3>
+            <form id="bookForm">
+                <input type="hidden" id="book-id">
+                <input type="text" id="book-title" placeholder="Book Title" required>
+                <select id="book-author" required>
+                    <option value="">Select Author</option>
+                </select>
+                <input type="number" id="book-year" placeholder="Published Year" required>
+                <input type="number" id="book-total" placeholder="Total Copies" required>
+                <button type="submit" class="btn btn-primary">Save Book</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="authorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('authorModal')">&times;</span>
+            <h3><i class="fas fa-user-tie"></i> <span id="author-modal-title">Add Author</span></h3>
+            <form id="authorForm">
+                <input type="hidden" id="author-id">
+                <input type="text" id="author-name" placeholder="Author Name" required>
+                <textarea id="author-bio" placeholder="Short Bio" rows="4"></textarea>
+                <button type="submit" class="btn btn-primary">Save Author</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('memberModal')">&times;</span>
+            <h3><i class="fas fa-user-plus"></i> <span id="member-modal-title">Add Member</span></h3>
+            <form id="memberForm">
+                <input type="hidden" id="member-id">
+                <input type="text" id="member-name" placeholder="Full Name" required>
+                <input type="email" id="member-email" placeholder="Email Address" required>
+                <button type="submit" class="btn btn-primary">Save Member</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="loanModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loanModal')">&times;</span>
+            <h3><i class="fas fa-exchange-alt"></i> Borrow a Book</h3>
+            <form id="loanForm">
+                <select id="loan-book" required>
+                    <option value="">Select Book</option>
+                </select>
+                <select id="loan-member" required>
+                    <option value="">Select Member</option>
+                </select>
+                <label for="loan-due">Due Date:</label>
+                <input type="date" id="loan-due" required>
+                <button type="submit" class="btn btn-primary">Borrow Book</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

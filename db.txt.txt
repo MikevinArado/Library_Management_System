@@ -1,0 +1,48 @@
+erDiagram
+    %% Entities and Attributes
+    AUTHORS {
+        int author_id PK
+        string name
+        string bio
+    }
+
+    BOOKS {
+        int book_id PK
+        string title
+        int author_id FK
+        int published_year
+        int total_copies
+        int available_copies
+    }
+
+    MEMBERS {
+        int member_id PK
+        string full_name
+        string email UK
+        date join_date
+    }
+
+    LOANS {
+        int loan_id PK
+        int book_id FK
+        int member_id FK
+        date loan_date
+        date due_date
+        date return_date
+        string status
+    }
+
+    RESERVATIONS {
+        int res_id PK
+        int book_id FK
+        int member_id FK
+        date reservation_date
+        string status
+    }
+
+    %% Relationships
+    AUTHORS ||--o{ BOOKS : "writes"
+    BOOKS ||--o{ LOANS : "is borrowed in"
+    BOOKS ||--o{ RESERVATIONS : "is reserved in"
+    MEMBERS ||--o{ LOANS : "borrows"
+    MEMBERS ||--o{ RESERVATIONS : "requests"
